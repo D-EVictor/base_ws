@@ -1,0 +1,2 @@
+Requirement already satisfied: lap in /home/aaron/.local/lib/python3.10/site-packages (0.5.12)
+Requirement already satisfied: numpy>=1.21.6 in /home/aaron/.local/lib/python3.10/site-packages (from lap) (2.2.6)

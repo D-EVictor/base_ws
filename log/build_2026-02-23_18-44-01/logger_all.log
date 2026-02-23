@@ -1,0 +1,248 @@
+[0.099s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build']
+[0.099s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=False, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=12, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=None, packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, mixin_files=None, mixin=None, verb_parser=<colcon_mixin.mixin.mixin_argument.MixinArgumentDecorator object at 0x77289ac07ca0>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0x77289ac076d0>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0x77289ac076d0>>, mixin_verb=('build',))
+[0.229s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.229s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.229s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.229s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.229s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[0.229s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[0.229s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/aaron/dev_ws'
+[0.229s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[0.229s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[0.229s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[0.229s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[0.229s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[0.230s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[0.230s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[0.230s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[0.230s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[0.237s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['cmake', 'python']
+[0.237s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'cmake'
+[0.237s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python'
+[0.237s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['python_setup_py']
+[0.237s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python_setup_py'
+[0.237s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extensions ['ignore', 'ignore_ament_install']
+[0.237s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extension 'ignore'
+[0.237s] Level 1:colcon.colcon_core.package_identification:_identify(build) ignored
+[0.237s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extensions ['ignore', 'ignore_ament_install']
+[0.237s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extension 'ignore'
+[0.237s] Level 1:colcon.colcon_core.package_identification:_identify(install) ignored
+[0.238s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extensions ['ignore', 'ignore_ament_install']
+[0.238s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extension 'ignore'
+[0.238s] Level 1:colcon.colcon_core.package_identification:_identify(log) ignored
+[0.238s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ignore', 'ignore_ament_install']
+[0.238s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore'
+[0.238s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore_ament_install'
+[0.238s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_pkg']
+[0.238s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_pkg'
+[0.238s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_meta']
+[0.238s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_meta'
+[0.238s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ros']
+[0.238s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ros'
+[0.238s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['cmake', 'python']
+[0.238s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'cmake'
+[0.238s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python'
+[0.238s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['python_setup_py']
+[0.238s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python_setup_py'
+[0.238s] Level 1:colcon.colcon_core.package_identification:_identify(src/articubot_one) by extensions ['ignore', 'ignore_ament_install']
+[0.238s] Level 1:colcon.colcon_core.package_identification:_identify(src/articubot_one) by extension 'ignore'
+[0.238s] Level 1:colcon.colcon_core.package_identification:_identify(src/articubot_one) by extension 'ignore_ament_install'
+[0.238s] Level 1:colcon.colcon_core.package_identification:_identify(src/articubot_one) by extensions ['colcon_pkg']
+[0.238s] Level 1:colcon.colcon_core.package_identification:_identify(src/articubot_one) by extension 'colcon_pkg'
+[0.238s] Level 1:colcon.colcon_core.package_identification:_identify(src/articubot_one) by extensions ['colcon_meta']
+[0.238s] Level 1:colcon.colcon_core.package_identification:_identify(src/articubot_one) by extension 'colcon_meta'
+[0.238s] Level 1:colcon.colcon_core.package_identification:_identify(src/articubot_one) by extensions ['ros']
+[0.238s] Level 1:colcon.colcon_core.package_identification:_identify(src/articubot_one) by extension 'ros'
+[0.241s] DEBUG:colcon.colcon_core.package_identification:Package 'src/articubot_one' with type 'ros.ament_cmake' and name 'articubot_one'
+[0.241s] Level 1:colcon.colcon_core.package_identification:_identify(src/bantala_follow) by extensions ['ignore', 'ignore_ament_install']
+[0.241s] Level 1:colcon.colcon_core.package_identification:_identify(src/bantala_follow) by extension 'ignore'
+[0.241s] Level 1:colcon.colcon_core.package_identification:_identify(src/bantala_follow) by extension 'ignore_ament_install'
+[0.241s] Level 1:colcon.colcon_core.package_identification:_identify(src/bantala_follow) by extensions ['colcon_pkg']
+[0.241s] Level 1:colcon.colcon_core.package_identification:_identify(src/bantala_follow) by extension 'colcon_pkg'
+[0.241s] Level 1:colcon.colcon_core.package_identification:_identify(src/bantala_follow) by extensions ['colcon_meta']
+[0.241s] Level 1:colcon.colcon_core.package_identification:_identify(src/bantala_follow) by extension 'colcon_meta'
+[0.241s] Level 1:colcon.colcon_core.package_identification:_identify(src/bantala_follow) by extensions ['ros']
+[0.241s] Level 1:colcon.colcon_core.package_identification:_identify(src/bantala_follow) by extension 'ros'
+[0.241s] DEBUG:colcon.colcon_core.package_identification:Package 'src/bantala_follow' with type 'ros.ament_python' and name 'bantala_follow'
+[0.241s] Level 1:colcon.colcon_core.package_identification:_identify(src/build) by extensions ['ignore', 'ignore_ament_install']
+[0.241s] Level 1:colcon.colcon_core.package_identification:_identify(src/build) by extension 'ignore'
+[0.241s] Level 1:colcon.colcon_core.package_identification:_identify(src/build) ignored
+[0.242s] Level 1:colcon.colcon_core.package_identification:_identify(src/detect_person_yolo) by extensions ['ignore', 'ignore_ament_install']
+[0.242s] Level 1:colcon.colcon_core.package_identification:_identify(src/detect_person_yolo) by extension 'ignore'
+[0.242s] Level 1:colcon.colcon_core.package_identification:_identify(src/detect_person_yolo) by extension 'ignore_ament_install'
+[0.242s] Level 1:colcon.colcon_core.package_identification:_identify(src/detect_person_yolo) by extensions ['colcon_pkg']
+[0.242s] Level 1:colcon.colcon_core.package_identification:_identify(src/detect_person_yolo) by extension 'colcon_pkg'
+[0.242s] Level 1:colcon.colcon_core.package_identification:_identify(src/detect_person_yolo) by extensions ['colcon_meta']
+[0.242s] Level 1:colcon.colcon_core.package_identification:_identify(src/detect_person_yolo) by extension 'colcon_meta'
+[0.242s] Level 1:colcon.colcon_core.package_identification:_identify(src/detect_person_yolo) by extensions ['ros']
+[0.242s] Level 1:colcon.colcon_core.package_identification:_identify(src/detect_person_yolo) by extension 'ros'
+[0.242s] DEBUG:colcon.colcon_core.package_identification:Package 'src/detect_person_yolo' with type 'ros.ament_python' and name 'detect_person_yolo'
+[0.242s] Level 1:colcon.colcon_core.package_identification:_identify(src/install) by extensions ['ignore', 'ignore_ament_install']
+[0.242s] Level 1:colcon.colcon_core.package_identification:_identify(src/install) by extension 'ignore'
+[0.242s] Level 1:colcon.colcon_core.package_identification:_identify(src/install) ignored
+[0.242s] Level 1:colcon.colcon_core.package_identification:_identify(src/log) by extensions ['ignore', 'ignore_ament_install']
+[0.243s] Level 1:colcon.colcon_core.package_identification:_identify(src/log) by extension 'ignore'
+[0.243s] Level 1:colcon.colcon_core.package_identification:_identify(src/log) ignored
+[0.243s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[0.243s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[0.243s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[0.243s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[0.243s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[0.267s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[0.268s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[0.269s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 3 installed packages in /home/aaron/dev_ws/install
+[0.270s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 379 installed packages in /opt/ros/humble
+[0.271s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[0.303s] Level 5:colcon.colcon_core.verb:set package 'articubot_one' build argument 'cmake_args' from command line to 'None'
+[0.303s] Level 5:colcon.colcon_core.verb:set package 'articubot_one' build argument 'cmake_target' from command line to 'None'
+[0.303s] Level 5:colcon.colcon_core.verb:set package 'articubot_one' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.303s] Level 5:colcon.colcon_core.verb:set package 'articubot_one' build argument 'cmake_clean_cache' from command line to 'False'
+[0.303s] Level 5:colcon.colcon_core.verb:set package 'articubot_one' build argument 'cmake_clean_first' from command line to 'False'
+[0.303s] Level 5:colcon.colcon_core.verb:set package 'articubot_one' build argument 'cmake_force_configure' from command line to 'False'
+[0.304s] Level 5:colcon.colcon_core.verb:set package 'articubot_one' build argument 'ament_cmake_args' from command line to 'None'
+[0.304s] Level 5:colcon.colcon_core.verb:set package 'articubot_one' build argument 'catkin_cmake_args' from command line to 'None'
+[0.304s] Level 5:colcon.colcon_core.verb:set package 'articubot_one' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.304s] DEBUG:colcon.colcon_core.verb:Building package 'articubot_one' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/aaron/dev_ws/build/articubot_one', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/aaron/dev_ws/install/articubot_one', 'merge_install': False, 'path': '/home/aaron/dev_ws/src/articubot_one', 'symlink_install': False, 'test_result_base': None}
+[0.304s] Level 5:colcon.colcon_core.verb:set package 'bantala_follow' build argument 'cmake_args' from command line to 'None'
+[0.304s] Level 5:colcon.colcon_core.verb:set package 'bantala_follow' build argument 'cmake_target' from command line to 'None'
+[0.304s] Level 5:colcon.colcon_core.verb:set package 'bantala_follow' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.304s] Level 5:colcon.colcon_core.verb:set package 'bantala_follow' build argument 'cmake_clean_cache' from command line to 'False'
+[0.304s] Level 5:colcon.colcon_core.verb:set package 'bantala_follow' build argument 'cmake_clean_first' from command line to 'False'
+[0.304s] Level 5:colcon.colcon_core.verb:set package 'bantala_follow' build argument 'cmake_force_configure' from command line to 'False'
+[0.304s] Level 5:colcon.colcon_core.verb:set package 'bantala_follow' build argument 'ament_cmake_args' from command line to 'None'
+[0.304s] Level 5:colcon.colcon_core.verb:set package 'bantala_follow' build argument 'catkin_cmake_args' from command line to 'None'
+[0.304s] Level 5:colcon.colcon_core.verb:set package 'bantala_follow' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.304s] DEBUG:colcon.colcon_core.verb:Building package 'bantala_follow' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/aaron/dev_ws/build/bantala_follow', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/aaron/dev_ws/install/bantala_follow', 'merge_install': False, 'path': '/home/aaron/dev_ws/src/bantala_follow', 'symlink_install': False, 'test_result_base': None}
+[0.304s] Level 5:colcon.colcon_core.verb:set package 'detect_person_yolo' build argument 'cmake_args' from command line to 'None'
+[0.304s] Level 5:colcon.colcon_core.verb:set package 'detect_person_yolo' build argument 'cmake_target' from command line to 'None'
+[0.304s] Level 5:colcon.colcon_core.verb:set package 'detect_person_yolo' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.304s] Level 5:colcon.colcon_core.verb:set package 'detect_person_yolo' build argument 'cmake_clean_cache' from command line to 'False'
+[0.304s] Level 5:colcon.colcon_core.verb:set package 'detect_person_yolo' build argument 'cmake_clean_first' from command line to 'False'
+[0.304s] Level 5:colcon.colcon_core.verb:set package 'detect_person_yolo' build argument 'cmake_force_configure' from command line to 'False'
+[0.304s] Level 5:colcon.colcon_core.verb:set package 'detect_person_yolo' build argument 'ament_cmake_args' from command line to 'None'
+[0.304s] Level 5:colcon.colcon_core.verb:set package 'detect_person_yolo' build argument 'catkin_cmake_args' from command line to 'None'
+[0.304s] Level 5:colcon.colcon_core.verb:set package 'detect_person_yolo' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.304s] DEBUG:colcon.colcon_core.verb:Building package 'detect_person_yolo' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/aaron/dev_ws/build/detect_person_yolo', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/aaron/dev_ws/install/detect_person_yolo', 'merge_install': False, 'path': '/home/aaron/dev_ws/src/detect_person_yolo', 'symlink_install': False, 'test_result_base': None}
+[0.304s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[0.305s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[0.306s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/aaron/dev_ws/src/articubot_one' with build type 'ament_cmake'
+[0.306s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/aaron/dev_ws/src/articubot_one'
+[0.307s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[0.307s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.307s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.310s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/aaron/dev_ws/src/bantala_follow' with build type 'ament_python'
+[0.310s] Level 1:colcon.colcon_core.shell:create_environment_hook('bantala_follow', 'ament_prefix_path')
+[0.310s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/aaron/dev_ws/install/bantala_follow/share/bantala_follow/hook/ament_prefix_path.ps1'
+[0.311s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/aaron/dev_ws/install/bantala_follow/share/bantala_follow/hook/ament_prefix_path.dsv'
+[0.311s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/aaron/dev_ws/install/bantala_follow/share/bantala_follow/hook/ament_prefix_path.sh'
+[0.312s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.312s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.314s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/aaron/dev_ws/src/detect_person_yolo' with build type 'ament_python'
+[0.314s] Level 1:colcon.colcon_core.shell:create_environment_hook('detect_person_yolo', 'ament_prefix_path')
+[0.315s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/aaron/dev_ws/install/detect_person_yolo/share/detect_person_yolo/hook/ament_prefix_path.ps1'
+[0.315s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/aaron/dev_ws/install/detect_person_yolo/share/detect_person_yolo/hook/ament_prefix_path.dsv'
+[0.315s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/aaron/dev_ws/install/detect_person_yolo/share/detect_person_yolo/hook/ament_prefix_path.sh'
+[0.316s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.316s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.341s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/aaron/dev_ws/build/articubot_one': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/aaron/dev_ws/install/detect_person_yolo:/home/aaron/dev_ws/install/bantala_follow:/opt/ros/humble /usr/bin/cmake --build /home/aaron/dev_ws/build/articubot_one -- -j12 -l12
+[0.532s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/aaron/dev_ws/src/bantala_follow'
+[0.533s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.533s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.725s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/aaron/dev_ws/src/detect_person_yolo'
+[0.725s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.725s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.728s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/aaron/dev_ws/build/articubot_one' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/aaron/dev_ws/install/detect_person_yolo:/home/aaron/dev_ws/install/bantala_follow:/opt/ros/humble /usr/bin/cmake --build /home/aaron/dev_ws/build/articubot_one -- -j12 -l12
+[0.736s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/aaron/dev_ws/build/articubot_one': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/aaron/dev_ws/install/detect_person_yolo:/home/aaron/dev_ws/install/bantala_follow:/opt/ros/humble /usr/bin/cmake --install /home/aaron/dev_ws/build/articubot_one
+[0.744s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(articubot_one)
+[0.745s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/aaron/dev_ws/build/articubot_one' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/aaron/dev_ws/install/detect_person_yolo:/home/aaron/dev_ws/install/bantala_follow:/opt/ros/humble /usr/bin/cmake --install /home/aaron/dev_ws/build/articubot_one
+[0.746s] Level 1:colcon.colcon_core.environment:checking '/home/aaron/dev_ws/install/articubot_one' for CMake module files
+[0.747s] Level 1:colcon.colcon_core.environment:checking '/home/aaron/dev_ws/install/articubot_one' for CMake config files
+[0.747s] Level 1:colcon.colcon_core.shell:create_environment_hook('articubot_one', 'cmake_prefix_path')
+[0.747s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/aaron/dev_ws/install/articubot_one/share/articubot_one/hook/cmake_prefix_path.ps1'
+[0.747s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/aaron/dev_ws/install/articubot_one/share/articubot_one/hook/cmake_prefix_path.dsv'
+[0.747s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/aaron/dev_ws/install/articubot_one/share/articubot_one/hook/cmake_prefix_path.sh'
+[0.748s] Level 1:colcon.colcon_core.environment:checking '/home/aaron/dev_ws/install/articubot_one/bin'
+[0.748s] Level 1:colcon.colcon_core.environment:checking '/home/aaron/dev_ws/install/articubot_one/lib/pkgconfig/articubot_one.pc'
+[0.748s] Level 1:colcon.colcon_core.environment:checking '/home/aaron/dev_ws/install/articubot_one/lib/python3.10/site-packages'
+[0.748s] Level 1:colcon.colcon_core.environment:checking '/home/aaron/dev_ws/install/articubot_one/bin'
+[0.749s] INFO:colcon.colcon_core.shell:Creating package script '/home/aaron/dev_ws/install/articubot_one/share/articubot_one/package.ps1'
+[0.749s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/aaron/dev_ws/install/articubot_one/share/articubot_one/package.dsv'
+[0.749s] INFO:colcon.colcon_core.shell:Creating package script '/home/aaron/dev_ws/install/articubot_one/share/articubot_one/package.sh'
+[0.750s] INFO:colcon.colcon_core.shell:Creating package script '/home/aaron/dev_ws/install/articubot_one/share/articubot_one/package.bash'
+[0.750s] INFO:colcon.colcon_core.shell:Creating package script '/home/aaron/dev_ws/install/articubot_one/share/articubot_one/package.zsh'
+[0.751s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/aaron/dev_ws/install/articubot_one/share/colcon-core/packages/articubot_one)
+[0.751s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(articubot_one)
+[0.751s] Level 1:colcon.colcon_core.environment:checking '/home/aaron/dev_ws/install/articubot_one' for CMake module files
+[0.751s] Level 1:colcon.colcon_core.environment:checking '/home/aaron/dev_ws/install/articubot_one' for CMake config files
+[0.752s] Level 1:colcon.colcon_core.shell:create_environment_hook('articubot_one', 'cmake_prefix_path')
+[0.752s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/aaron/dev_ws/install/articubot_one/share/articubot_one/hook/cmake_prefix_path.ps1'
+[0.755s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/aaron/dev_ws/install/articubot_one/share/articubot_one/hook/cmake_prefix_path.dsv'
+[0.755s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/aaron/dev_ws/install/articubot_one/share/articubot_one/hook/cmake_prefix_path.sh'
+[0.755s] Level 1:colcon.colcon_core.environment:checking '/home/aaron/dev_ws/install/articubot_one/bin'
+[0.755s] Level 1:colcon.colcon_core.environment:checking '/home/aaron/dev_ws/install/articubot_one/lib/pkgconfig/articubot_one.pc'
+[0.756s] Level 1:colcon.colcon_core.environment:checking '/home/aaron/dev_ws/install/articubot_one/lib/python3.10/site-packages'
+[0.756s] Level 1:colcon.colcon_core.environment:checking '/home/aaron/dev_ws/install/articubot_one/bin'
+[0.756s] INFO:colcon.colcon_core.shell:Creating package script '/home/aaron/dev_ws/install/articubot_one/share/articubot_one/package.ps1'
+[0.756s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/aaron/dev_ws/install/articubot_one/share/articubot_one/package.dsv'
+[0.757s] INFO:colcon.colcon_core.shell:Creating package script '/home/aaron/dev_ws/install/articubot_one/share/articubot_one/package.sh'
+[0.757s] INFO:colcon.colcon_core.shell:Creating package script '/home/aaron/dev_ws/install/articubot_one/share/articubot_one/package.bash'
+[0.757s] INFO:colcon.colcon_core.shell:Creating package script '/home/aaron/dev_ws/install/articubot_one/share/articubot_one/package.zsh'
+[0.758s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/aaron/dev_ws/install/articubot_one/share/colcon-core/packages/articubot_one)
+[1.079s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/aaron/dev_ws/src/bantala_follow': PYTHONPATH=/home/aaron/dev_ws/build/bantala_follow/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/aaron/dev_ws/install/bantala_follow/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/bantala_follow build --build-base /home/aaron/dev_ws/build/bantala_follow/build install --record /home/aaron/dev_ws/build/bantala_follow/install.log --single-version-externally-managed install_data
+[1.080s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/aaron/dev_ws/src/detect_person_yolo': PYTHONPATH=/home/aaron/dev_ws/build/detect_person_yolo/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/aaron/dev_ws/install/detect_person_yolo/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/detect_person_yolo build --build-base /home/aaron/dev_ws/build/detect_person_yolo/build install --record /home/aaron/dev_ws/build/detect_person_yolo/install.log --single-version-externally-managed install_data
+[1.299s] Level 1:colcon.colcon_core.environment:checking '/home/aaron/dev_ws/install/bantala_follow' for CMake module files
+[1.300s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/aaron/dev_ws/src/bantala_follow' returned '0': PYTHONPATH=/home/aaron/dev_ws/build/bantala_follow/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/aaron/dev_ws/install/bantala_follow/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/bantala_follow build --build-base /home/aaron/dev_ws/build/bantala_follow/build install --record /home/aaron/dev_ws/build/bantala_follow/install.log --single-version-externally-managed install_data
+[1.300s] Level 1:colcon.colcon_core.environment:checking '/home/aaron/dev_ws/install/bantala_follow' for CMake config files
+[1.300s] Level 1:colcon.colcon_core.environment:checking '/home/aaron/dev_ws/install/bantala_follow/lib'
+[1.300s] Level 1:colcon.colcon_core.environment:checking '/home/aaron/dev_ws/install/bantala_follow/bin'
+[1.300s] Level 1:colcon.colcon_core.environment:checking '/home/aaron/dev_ws/install/bantala_follow/lib/pkgconfig/bantala_follow.pc'
+[1.300s] Level 1:colcon.colcon_core.environment:checking '/home/aaron/dev_ws/install/bantala_follow/lib/python3.10/site-packages'
+[1.301s] Level 1:colcon.colcon_core.shell:create_environment_hook('bantala_follow', 'pythonpath')
+[1.301s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/aaron/dev_ws/install/bantala_follow/share/bantala_follow/hook/pythonpath.ps1'
+[1.301s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/aaron/dev_ws/install/bantala_follow/share/bantala_follow/hook/pythonpath.dsv'
+[1.301s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/aaron/dev_ws/install/bantala_follow/share/bantala_follow/hook/pythonpath.sh'
+[1.302s] Level 1:colcon.colcon_core.environment:checking '/home/aaron/dev_ws/install/bantala_follow/bin'
+[1.302s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(bantala_follow)
+[1.302s] INFO:colcon.colcon_core.shell:Creating package script '/home/aaron/dev_ws/install/bantala_follow/share/bantala_follow/package.ps1'
+[1.303s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/aaron/dev_ws/install/bantala_follow/share/bantala_follow/package.dsv'
+[1.303s] INFO:colcon.colcon_core.shell:Creating package script '/home/aaron/dev_ws/install/bantala_follow/share/bantala_follow/package.sh'
+[1.303s] INFO:colcon.colcon_core.shell:Creating package script '/home/aaron/dev_ws/install/bantala_follow/share/bantala_follow/package.bash'
+[1.303s] INFO:colcon.colcon_core.shell:Creating package script '/home/aaron/dev_ws/install/bantala_follow/share/bantala_follow/package.zsh'
+[1.303s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/aaron/dev_ws/install/bantala_follow/share/colcon-core/packages/bantala_follow)
+[1.307s] Level 1:colcon.colcon_core.environment:checking '/home/aaron/dev_ws/install/detect_person_yolo' for CMake module files
+[1.308s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/aaron/dev_ws/src/detect_person_yolo' returned '0': PYTHONPATH=/home/aaron/dev_ws/build/detect_person_yolo/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/aaron/dev_ws/install/detect_person_yolo/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/detect_person_yolo build --build-base /home/aaron/dev_ws/build/detect_person_yolo/build install --record /home/aaron/dev_ws/build/detect_person_yolo/install.log --single-version-externally-managed install_data
+[1.308s] Level 1:colcon.colcon_core.environment:checking '/home/aaron/dev_ws/install/detect_person_yolo' for CMake config files
+[1.308s] Level 1:colcon.colcon_core.environment:checking '/home/aaron/dev_ws/install/detect_person_yolo/lib'
+[1.308s] Level 1:colcon.colcon_core.environment:checking '/home/aaron/dev_ws/install/detect_person_yolo/bin'
+[1.308s] Level 1:colcon.colcon_core.environment:checking '/home/aaron/dev_ws/install/detect_person_yolo/lib/pkgconfig/detect_person_yolo.pc'
+[1.308s] Level 1:colcon.colcon_core.environment:checking '/home/aaron/dev_ws/install/detect_person_yolo/lib/python3.10/site-packages'
+[1.308s] Level 1:colcon.colcon_core.shell:create_environment_hook('detect_person_yolo', 'pythonpath')
+[1.309s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/aaron/dev_ws/install/detect_person_yolo/share/detect_person_yolo/hook/pythonpath.ps1'
+[1.309s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/aaron/dev_ws/install/detect_person_yolo/share/detect_person_yolo/hook/pythonpath.dsv'
+[1.309s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/aaron/dev_ws/install/detect_person_yolo/share/detect_person_yolo/hook/pythonpath.sh'
+[1.310s] Level 1:colcon.colcon_core.environment:checking '/home/aaron/dev_ws/install/detect_person_yolo/bin'
+[1.310s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(detect_person_yolo)
+[1.310s] INFO:colcon.colcon_core.shell:Creating package script '/home/aaron/dev_ws/install/detect_person_yolo/share/detect_person_yolo/package.ps1'
+[1.310s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/aaron/dev_ws/install/detect_person_yolo/share/detect_person_yolo/package.dsv'
+[1.310s] INFO:colcon.colcon_core.shell:Creating package script '/home/aaron/dev_ws/install/detect_person_yolo/share/detect_person_yolo/package.sh'
+[1.311s] INFO:colcon.colcon_core.shell:Creating package script '/home/aaron/dev_ws/install/detect_person_yolo/share/detect_person_yolo/package.bash'
+[1.311s] INFO:colcon.colcon_core.shell:Creating package script '/home/aaron/dev_ws/install/detect_person_yolo/share/detect_person_yolo/package.zsh'
+[1.311s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/aaron/dev_ws/install/detect_person_yolo/share/colcon-core/packages/detect_person_yolo)
+[1.311s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[1.312s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[1.312s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[1.312s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[1.317s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[1.317s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[1.317s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[1.325s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[1.325s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/aaron/dev_ws/install/local_setup.ps1'
+[1.326s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/aaron/dev_ws/install/_local_setup_util_ps1.py'
+[1.327s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/aaron/dev_ws/install/setup.ps1'
+[1.328s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/aaron/dev_ws/install/local_setup.sh'
+[1.328s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/aaron/dev_ws/install/_local_setup_util_sh.py'
+[1.329s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/aaron/dev_ws/install/setup.sh'
+[1.329s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/aaron/dev_ws/install/local_setup.bash'
+[1.330s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/aaron/dev_ws/install/setup.bash'
+[1.330s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/aaron/dev_ws/install/local_setup.zsh'
+[1.331s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/aaron/dev_ws/install/setup.zsh'

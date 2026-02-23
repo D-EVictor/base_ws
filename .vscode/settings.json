@@ -1,0 +1,22 @@
+{
+    "python.autoComplete.extraPaths": [
+        "/home/rafael/dev_ws/install/joy_tester/lib/python3.10/site-packages",
+        "/home/rafael/build/motor_control",
+        "/home/rafael/install/motor_control/lib/python3.10/site-packages",
+        "/home/rafael/ros2_bantala_ws/build/motor_control",
+        "/home/rafael/ros2_bantala_ws/install/motor_control/lib/python3.10/site-packages",
+        "/opt/ros/humble/lib/python3.10/site-packages",
+        "/opt/ros/humble/local/lib/python3.10/dist-packages"
+    ],
+    "python.analysis.extraPaths": [
+        "/home/rafael/dev_ws/install/joy_tester/lib/python3.10/site-packages",
+        "/home/rafael/build/motor_control",
+        "/home/rafael/install/motor_control/lib/python3.10/site-packages",
+        "/home/rafael/ros2_bantala_ws/build/motor_control",
+        "/home/rafael/ros2_bantala_ws/install/motor_control/lib/python3.10/site-packages",
+        "/opt/ros/humble/lib/python3.10/site-packages",
+        "/opt/ros/humble/local/lib/python3.10/dist-packages"
+    ],
+    "ros.distro": "humble",
+    "cmake.sourceDirectory": "/home/aaron/dev_ws/src/articubot_one"
+}

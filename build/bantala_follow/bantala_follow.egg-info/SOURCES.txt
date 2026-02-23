@@ -1,0 +1,16 @@
+package.xml
+setup.cfg
+setup.py
+../../build/bantala_follow/bantala_follow.egg-info/PKG-INFO
+../../build/bantala_follow/bantala_follow.egg-info/SOURCES.txt
+../../build/bantala_follow/bantala_follow.egg-info/dependency_links.txt
+../../build/bantala_follow/bantala_follow.egg-info/entry_points.txt
+../../build/bantala_follow/bantala_follow.egg-info/requires.txt
+../../build/bantala_follow/bantala_follow.egg-info/top_level.txt
+../../build/bantala_follow/bantala_follow.egg-info/zip-safe
+bantala_follow/__init__.py
+bantala_follow/follow_person.py
+resource/bantala_follow
+test/test_copyright.py
+test/test_flake8.py
+test/test_pep257.py

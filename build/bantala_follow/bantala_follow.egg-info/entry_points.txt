@@ -1,0 +1,3 @@
+[console_scripts]
+follow_person = bantala_follow.follow_person:main
+

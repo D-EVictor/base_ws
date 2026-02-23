@@ -1,0 +1,179 @@
+[0.078s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build']
+[0.078s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=False, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=8, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=None, packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, mixin_files=None, mixin=None, verb_parser=<colcon_mixin.mixin.mixin_argument.MixinArgumentDecorator object at 0x78245616aef0>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0x78245616a860>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0x78245616a860>>, mixin_verb=('build',))
+[0.190s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.190s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.190s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.190s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.190s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[0.190s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[0.190s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/rafael/dev_ws/src'
+[0.190s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[0.190s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[0.190s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[0.190s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[0.190s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[0.190s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[0.190s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[0.190s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[0.190s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[0.198s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['cmake', 'python']
+[0.198s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'cmake'
+[0.198s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python'
+[0.198s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['python_setup_py']
+[0.198s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python_setup_py'
+[0.198s] Level 1:colcon.colcon_core.package_identification:_identify(articubot_one) by extensions ['ignore', 'ignore_ament_install']
+[0.198s] Level 1:colcon.colcon_core.package_identification:_identify(articubot_one) by extension 'ignore'
+[0.198s] Level 1:colcon.colcon_core.package_identification:_identify(articubot_one) by extension 'ignore_ament_install'
+[0.198s] Level 1:colcon.colcon_core.package_identification:_identify(articubot_one) by extensions ['colcon_pkg']
+[0.198s] Level 1:colcon.colcon_core.package_identification:_identify(articubot_one) by extension 'colcon_pkg'
+[0.198s] Level 1:colcon.colcon_core.package_identification:_identify(articubot_one) by extensions ['colcon_meta']
+[0.198s] Level 1:colcon.colcon_core.package_identification:_identify(articubot_one) by extension 'colcon_meta'
+[0.198s] Level 1:colcon.colcon_core.package_identification:_identify(articubot_one) by extensions ['ros']
+[0.198s] Level 1:colcon.colcon_core.package_identification:_identify(articubot_one) by extension 'ros'
+[0.200s] DEBUG:colcon.colcon_core.package_identification:Package 'articubot_one' with type 'ros.ament_cmake' and name 'articubot_one'
+[0.200s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extensions ['ignore', 'ignore_ament_install']
+[0.200s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extension 'ignore'
+[0.200s] Level 1:colcon.colcon_core.package_identification:_identify(build) ignored
+[0.200s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extensions ['ignore', 'ignore_ament_install']
+[0.200s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extension 'ignore'
+[0.200s] Level 1:colcon.colcon_core.package_identification:_identify(install) ignored
+[0.201s] Level 1:colcon.colcon_core.package_identification:_identify(joy_tester) by extensions ['ignore', 'ignore_ament_install']
+[0.201s] Level 1:colcon.colcon_core.package_identification:_identify(joy_tester) by extension 'ignore'
+[0.201s] Level 1:colcon.colcon_core.package_identification:_identify(joy_tester) by extension 'ignore_ament_install'
+[0.201s] Level 1:colcon.colcon_core.package_identification:_identify(joy_tester) by extensions ['colcon_pkg']
+[0.201s] Level 1:colcon.colcon_core.package_identification:_identify(joy_tester) by extension 'colcon_pkg'
+[0.201s] Level 1:colcon.colcon_core.package_identification:_identify(joy_tester) by extensions ['colcon_meta']
+[0.201s] Level 1:colcon.colcon_core.package_identification:_identify(joy_tester) by extension 'colcon_meta'
+[0.201s] Level 1:colcon.colcon_core.package_identification:_identify(joy_tester) by extensions ['ros']
+[0.201s] Level 1:colcon.colcon_core.package_identification:_identify(joy_tester) by extension 'ros'
+[0.201s] DEBUG:colcon.colcon_core.package_identification:Package 'joy_tester' with type 'ros.ament_python' and name 'joy_tester'
+[0.201s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extensions ['ignore', 'ignore_ament_install']
+[0.202s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extension 'ignore'
+[0.202s] Level 1:colcon.colcon_core.package_identification:_identify(log) ignored
+[0.202s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[0.202s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[0.202s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[0.202s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[0.202s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[0.228s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[0.228s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[0.229s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 2 installed packages in /home/rafael/dev_ws/install
+[0.229s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 2 installed packages in /home/rafael/install
+[0.229s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 2 installed packages in /home/rafael/ros2_bantala_ws/install
+[0.230s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 368 installed packages in /opt/ros/humble
+[0.232s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[0.262s] Level 5:colcon.colcon_core.verb:set package 'articubot_one' build argument 'cmake_args' from command line to 'None'
+[0.262s] Level 5:colcon.colcon_core.verb:set package 'articubot_one' build argument 'cmake_target' from command line to 'None'
+[0.262s] Level 5:colcon.colcon_core.verb:set package 'articubot_one' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.262s] Level 5:colcon.colcon_core.verb:set package 'articubot_one' build argument 'cmake_clean_cache' from command line to 'False'
+[0.262s] Level 5:colcon.colcon_core.verb:set package 'articubot_one' build argument 'cmake_clean_first' from command line to 'False'
+[0.262s] Level 5:colcon.colcon_core.verb:set package 'articubot_one' build argument 'cmake_force_configure' from command line to 'False'
+[0.262s] Level 5:colcon.colcon_core.verb:set package 'articubot_one' build argument 'ament_cmake_args' from command line to 'None'
+[0.262s] Level 5:colcon.colcon_core.verb:set package 'articubot_one' build argument 'catkin_cmake_args' from command line to 'None'
+[0.262s] Level 5:colcon.colcon_core.verb:set package 'articubot_one' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.262s] DEBUG:colcon.colcon_core.verb:Building package 'articubot_one' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/rafael/dev_ws/src/build/articubot_one', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/rafael/dev_ws/src/install/articubot_one', 'merge_install': False, 'path': '/home/rafael/dev_ws/src/articubot_one', 'symlink_install': False, 'test_result_base': None}
+[0.262s] Level 5:colcon.colcon_core.verb:set package 'joy_tester' build argument 'cmake_args' from command line to 'None'
+[0.262s] Level 5:colcon.colcon_core.verb:set package 'joy_tester' build argument 'cmake_target' from command line to 'None'
+[0.262s] Level 5:colcon.colcon_core.verb:set package 'joy_tester' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.262s] Level 5:colcon.colcon_core.verb:set package 'joy_tester' build argument 'cmake_clean_cache' from command line to 'False'
+[0.262s] Level 5:colcon.colcon_core.verb:set package 'joy_tester' build argument 'cmake_clean_first' from command line to 'False'
+[0.262s] Level 5:colcon.colcon_core.verb:set package 'joy_tester' build argument 'cmake_force_configure' from command line to 'False'
+[0.262s] Level 5:colcon.colcon_core.verb:set package 'joy_tester' build argument 'ament_cmake_args' from command line to 'None'
+[0.262s] Level 5:colcon.colcon_core.verb:set package 'joy_tester' build argument 'catkin_cmake_args' from command line to 'None'
+[0.262s] Level 5:colcon.colcon_core.verb:set package 'joy_tester' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.262s] DEBUG:colcon.colcon_core.verb:Building package 'joy_tester' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/rafael/dev_ws/src/build/joy_tester', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/rafael/dev_ws/src/install/joy_tester', 'merge_install': False, 'path': '/home/rafael/dev_ws/src/joy_tester', 'symlink_install': False, 'test_result_base': None}
+[0.262s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[0.263s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[0.264s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/rafael/dev_ws/src/articubot_one' with build type 'ament_cmake'
+[0.264s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/rafael/dev_ws/src/articubot_one'
+[0.265s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[0.265s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.265s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.268s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/rafael/dev_ws/src/joy_tester' with build type 'ament_python'
+[0.268s] Level 1:colcon.colcon_core.shell:create_environment_hook('joy_tester', 'ament_prefix_path')
+[0.269s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rafael/dev_ws/src/install/joy_tester/share/joy_tester/hook/ament_prefix_path.ps1'
+[0.269s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/rafael/dev_ws/src/install/joy_tester/share/joy_tester/hook/ament_prefix_path.dsv'
+[0.270s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rafael/dev_ws/src/install/joy_tester/share/joy_tester/hook/ament_prefix_path.sh'
+[0.270s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.270s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.276s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/rafael/dev_ws/src/build/articubot_one': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/rafael/dev_ws/install/joy_tester:/home/rafael/install/motor_control:/home/rafael/ros2_bantala_ws/install/motor_control:/opt/ros/humble /usr/bin/cmake /home/rafael/dev_ws/src/articubot_one -DCMAKE_INSTALL_PREFIX=/home/rafael/dev_ws/src/install/articubot_one
+[0.475s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/rafael/dev_ws/src/joy_tester'
+[0.475s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.475s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.771s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/rafael/dev_ws/src/joy_tester': PYTHONPATH=/home/rafael/dev_ws/src/build/joy_tester/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rafael/dev_ws/src/install/joy_tester/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/joy_tester build --build-base /home/rafael/dev_ws/src/build/joy_tester/build install --record /home/rafael/dev_ws/src/build/joy_tester/install.log --single-version-externally-managed install_data
+[0.792s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/rafael/dev_ws/src/build/articubot_one' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/rafael/dev_ws/install/joy_tester:/home/rafael/install/motor_control:/home/rafael/ros2_bantala_ws/install/motor_control:/opt/ros/humble /usr/bin/cmake /home/rafael/dev_ws/src/articubot_one -DCMAKE_INSTALL_PREFIX=/home/rafael/dev_ws/src/install/articubot_one
+[0.794s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/rafael/dev_ws/src/build/articubot_one': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/rafael/dev_ws/install/joy_tester:/home/rafael/install/motor_control:/home/rafael/ros2_bantala_ws/install/motor_control:/opt/ros/humble /usr/bin/cmake --build /home/rafael/dev_ws/src/build/articubot_one -- -j8 -l8
+[1.137s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/rafael/dev_ws/src/build/articubot_one' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/rafael/dev_ws/install/joy_tester:/home/rafael/install/motor_control:/home/rafael/ros2_bantala_ws/install/motor_control:/opt/ros/humble /usr/bin/cmake --build /home/rafael/dev_ws/src/build/articubot_one -- -j8 -l8
+[1.258s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/rafael/dev_ws/src/build/articubot_one': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/rafael/dev_ws/install/joy_tester:/home/rafael/install/motor_control:/home/rafael/ros2_bantala_ws/install/motor_control:/opt/ros/humble /usr/bin/cmake --install /home/rafael/dev_ws/src/build/articubot_one
+[1.427s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(articubot_one)
+[1.440s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/rafael/dev_ws/src/build/articubot_one' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/rafael/dev_ws/install/joy_tester:/home/rafael/install/motor_control:/home/rafael/ros2_bantala_ws/install/motor_control:/opt/ros/humble /usr/bin/cmake --install /home/rafael/dev_ws/src/build/articubot_one
+[1.477s] Level 1:colcon.colcon_core.environment:checking '/home/rafael/dev_ws/src/install/articubot_one' for CMake module files
+[1.484s] Level 1:colcon.colcon_core.environment:checking '/home/rafael/dev_ws/src/install/articubot_one' for CMake config files
+[1.487s] Level 1:colcon.colcon_core.shell:create_environment_hook('articubot_one', 'cmake_prefix_path')
+[1.491s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rafael/dev_ws/src/install/articubot_one/share/articubot_one/hook/cmake_prefix_path.ps1'
+[1.497s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/rafael/dev_ws/src/install/articubot_one/share/articubot_one/hook/cmake_prefix_path.dsv'
+[1.501s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rafael/dev_ws/src/install/articubot_one/share/articubot_one/hook/cmake_prefix_path.sh'
+[1.509s] Level 1:colcon.colcon_core.environment:checking '/home/rafael/dev_ws/src/install/articubot_one/bin'
+[1.511s] Level 1:colcon.colcon_core.environment:checking '/home/rafael/dev_ws/src/install/articubot_one/lib/pkgconfig/articubot_one.pc'
+[1.514s] Level 1:colcon.colcon_core.environment:checking '/home/rafael/dev_ws/src/install/articubot_one/lib/python3.10/site-packages'
+[1.519s] Level 1:colcon.colcon_core.environment:checking '/home/rafael/dev_ws/src/install/articubot_one/bin'
+[1.523s] INFO:colcon.colcon_core.shell:Creating package script '/home/rafael/dev_ws/src/install/articubot_one/share/articubot_one/package.ps1'
+[1.534s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/rafael/dev_ws/src/install/articubot_one/share/articubot_one/package.dsv'
+[1.540s] INFO:colcon.colcon_core.shell:Creating package script '/home/rafael/dev_ws/src/install/articubot_one/share/articubot_one/package.sh'
+[1.549s] INFO:colcon.colcon_core.shell:Creating package script '/home/rafael/dev_ws/src/install/articubot_one/share/articubot_one/package.bash'
+[1.558s] INFO:colcon.colcon_core.shell:Creating package script '/home/rafael/dev_ws/src/install/articubot_one/share/articubot_one/package.zsh'
+[1.566s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/rafael/dev_ws/src/install/articubot_one/share/colcon-core/packages/articubot_one)
+[1.573s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(articubot_one)
+[1.576s] Level 1:colcon.colcon_core.environment:checking '/home/rafael/dev_ws/src/install/articubot_one' for CMake module files
+[1.583s] Level 1:colcon.colcon_core.environment:checking '/home/rafael/dev_ws/src/install/articubot_one' for CMake config files
+[1.587s] Level 1:colcon.colcon_core.shell:create_environment_hook('articubot_one', 'cmake_prefix_path')
+[1.589s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rafael/dev_ws/src/install/articubot_one/share/articubot_one/hook/cmake_prefix_path.ps1'
+[1.595s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/rafael/dev_ws/src/install/articubot_one/share/articubot_one/hook/cmake_prefix_path.dsv'
+[1.601s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rafael/dev_ws/src/install/articubot_one/share/articubot_one/hook/cmake_prefix_path.sh'
+[1.608s] Level 1:colcon.colcon_core.environment:checking '/home/rafael/dev_ws/src/install/articubot_one/bin'
+[1.609s] Level 1:colcon.colcon_core.environment:checking '/home/rafael/dev_ws/src/install/articubot_one/lib/pkgconfig/articubot_one.pc'
+[1.612s] Level 1:colcon.colcon_core.environment:checking '/home/rafael/dev_ws/src/install/articubot_one/lib/python3.10/site-packages'
+[1.617s] Level 1:colcon.colcon_core.environment:checking '/home/rafael/dev_ws/src/install/articubot_one/bin'
+[1.621s] INFO:colcon.colcon_core.shell:Creating package script '/home/rafael/dev_ws/src/install/articubot_one/share/articubot_one/package.ps1'
+[1.627s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/rafael/dev_ws/src/install/articubot_one/share/articubot_one/package.dsv'
+[1.634s] INFO:colcon.colcon_core.shell:Creating package script '/home/rafael/dev_ws/src/install/articubot_one/share/articubot_one/package.sh'
+[1.639s] INFO:colcon.colcon_core.shell:Creating package script '/home/rafael/dev_ws/src/install/articubot_one/share/articubot_one/package.bash'
+[1.644s] INFO:colcon.colcon_core.shell:Creating package script '/home/rafael/dev_ws/src/install/articubot_one/share/articubot_one/package.zsh'
+[1.649s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/rafael/dev_ws/src/install/articubot_one/share/colcon-core/packages/articubot_one)
+[4.420s] Level 1:colcon.colcon_core.environment:checking '/home/rafael/dev_ws/src/install/joy_tester' for CMake module files
+[4.427s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/rafael/dev_ws/src/joy_tester' returned '0': PYTHONPATH=/home/rafael/dev_ws/src/build/joy_tester/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rafael/dev_ws/src/install/joy_tester/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/joy_tester build --build-base /home/rafael/dev_ws/src/build/joy_tester/build install --record /home/rafael/dev_ws/src/build/joy_tester/install.log --single-version-externally-managed install_data
+[4.432s] Level 1:colcon.colcon_core.environment:checking '/home/rafael/dev_ws/src/install/joy_tester' for CMake config files
+[4.437s] Level 1:colcon.colcon_core.environment:checking '/home/rafael/dev_ws/src/install/joy_tester/lib'
+[4.441s] Level 1:colcon.colcon_core.environment:checking '/home/rafael/dev_ws/src/install/joy_tester/bin'
+[4.442s] Level 1:colcon.colcon_core.environment:checking '/home/rafael/dev_ws/src/install/joy_tester/lib/pkgconfig/joy_tester.pc'
+[4.445s] Level 1:colcon.colcon_core.environment:checking '/home/rafael/dev_ws/src/install/joy_tester/lib/python3.10/site-packages'
+[4.446s] Level 1:colcon.colcon_core.shell:create_environment_hook('joy_tester', 'pythonpath')
+[4.448s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rafael/dev_ws/src/install/joy_tester/share/joy_tester/hook/pythonpath.ps1'
+[4.453s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/rafael/dev_ws/src/install/joy_tester/share/joy_tester/hook/pythonpath.dsv'
+[4.457s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rafael/dev_ws/src/install/joy_tester/share/joy_tester/hook/pythonpath.sh'
+[4.468s] Level 1:colcon.colcon_core.environment:checking '/home/rafael/dev_ws/src/install/joy_tester/bin'
+[4.469s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(joy_tester)
+[4.473s] INFO:colcon.colcon_core.shell:Creating package script '/home/rafael/dev_ws/src/install/joy_tester/share/joy_tester/package.ps1'
+[4.479s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/rafael/dev_ws/src/install/joy_tester/share/joy_tester/package.dsv'
+[4.484s] INFO:colcon.colcon_core.shell:Creating package script '/home/rafael/dev_ws/src/install/joy_tester/share/joy_tester/package.sh'
+[4.489s] INFO:colcon.colcon_core.shell:Creating package script '/home/rafael/dev_ws/src/install/joy_tester/share/joy_tester/package.bash'
+[4.493s] INFO:colcon.colcon_core.shell:Creating package script '/home/rafael/dev_ws/src/install/joy_tester/share/joy_tester/package.zsh'
+[4.496s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/rafael/dev_ws/src/install/joy_tester/share/colcon-core/packages/joy_tester)
+[4.500s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[4.505s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[4.507s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[4.508s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[4.580s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[4.581s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[4.582s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[4.712s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[4.716s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/rafael/dev_ws/src/install/local_setup.ps1'
+[4.727s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/rafael/dev_ws/src/install/_local_setup_util_ps1.py'
+[4.746s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/rafael/dev_ws/src/install/setup.ps1'
+[4.761s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/rafael/dev_ws/src/install/local_setup.sh'
+[4.768s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/rafael/dev_ws/src/install/_local_setup_util_sh.py'
+[4.774s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/rafael/dev_ws/src/install/setup.sh'
+[4.790s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/rafael/dev_ws/src/install/local_setup.bash'
+[4.796s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/rafael/dev_ws/src/install/setup.bash'
+[4.810s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/rafael/dev_ws/src/install/local_setup.zsh'
+[4.817s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/rafael/dev_ws/src/install/setup.zsh'

@@ -1,0 +1,4 @@
+Invoking command in '/home/aaron/dev_ws/build/articubot_one': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/aaron/dev_ws/build/articubot_one -- -j12 -l12
+Invoked command in '/home/aaron/dev_ws/build/articubot_one' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/aaron/dev_ws/build/articubot_one -- -j12 -l12
+Invoking command in '/home/aaron/dev_ws/build/articubot_one': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/aaron/dev_ws/build/articubot_one
+Invoked command in '/home/aaron/dev_ws/build/articubot_one' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/aaron/dev_ws/build/articubot_one

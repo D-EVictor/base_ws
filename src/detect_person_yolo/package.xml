@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>detect_person_yolo</name>
+  <version>0.0.1</version>
+  <description>YOLO person detection node for Bantala robot</description>
+
+  <maintainer email="aaron@example.com">Aaron</maintainer>
+  <license>Apache-2.0</license>
+
+  <!-- THIS tells colcon it is a Python package -->
+  <buildtool_depend>ament_python</buildtool_depend>
+
+  <depend>rclpy</depend>
+  <depend>sensor_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>cv_bridge</depend>
+
+  <exec_depend>python3</exec_depend>
+
+  <!-- 🚨 THIS IS THE MISSING PART 🚨 -->
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

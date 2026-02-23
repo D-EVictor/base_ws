@@ -1,0 +1,24 @@
+[0.826s] Invoking command in '/home/aaron/dev_ws/src/bantala_follow': PYTHONPATH=/home/aaron/dev_ws/build/bantala_follow/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/aaron/dev_ws/install/bantala_follow/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/bantala_follow build --build-base /home/aaron/dev_ws/build/bantala_follow/build install --record /home/aaron/dev_ws/build/bantala_follow/install.log --single-version-externally-managed install_data
+[1.002s] running egg_info
+[1.002s] writing ../../build/bantala_follow/bantala_follow.egg-info/PKG-INFO
+[1.002s] writing dependency_links to ../../build/bantala_follow/bantala_follow.egg-info/dependency_links.txt
+[1.003s] writing entry points to ../../build/bantala_follow/bantala_follow.egg-info/entry_points.txt
+[1.003s] writing requirements to ../../build/bantala_follow/bantala_follow.egg-info/requires.txt
+[1.003s] writing top-level names to ../../build/bantala_follow/bantala_follow.egg-info/top_level.txt
+[1.004s] reading manifest file '../../build/bantala_follow/bantala_follow.egg-info/SOURCES.txt'
+[1.005s] writing manifest file '../../build/bantala_follow/bantala_follow.egg-info/SOURCES.txt'
+[1.005s] running build
+[1.005s] running build_py
+[1.005s] copying bantala_follow/follow_person.py -> /home/aaron/dev_ws/build/bantala_follow/build/lib/bantala_follow
+[1.005s] running install
+[1.005s] running install_lib
+[1.006s] copying /home/aaron/dev_ws/build/bantala_follow/build/lib/bantala_follow/follow_person.py -> /home/aaron/dev_ws/install/bantala_follow/lib/python3.10/site-packages/bantala_follow
+[1.006s] byte-compiling /home/aaron/dev_ws/install/bantala_follow/lib/python3.10/site-packages/bantala_follow/follow_person.py to follow_person.cpython-310.pyc
+[1.007s] running install_data
+[1.007s] running install_egg_info
+[1.008s] removing '/home/aaron/dev_ws/install/bantala_follow/lib/python3.10/site-packages/bantala_follow-0.0.1-py3.10.egg-info' (and everything under it)
+[1.008s] Copying ../../build/bantala_follow/bantala_follow.egg-info to /home/aaron/dev_ws/install/bantala_follow/lib/python3.10/site-packages/bantala_follow-0.0.1-py3.10.egg-info
+[1.009s] running install_scripts
+[1.026s] Installing follow_person script to /home/aaron/dev_ws/install/bantala_follow/lib/bantala_follow
+[1.027s] writing list of installed files to '/home/aaron/dev_ws/build/bantala_follow/install.log'
+[1.050s] Invoked command in '/home/aaron/dev_ws/src/bantala_follow' returned '0': PYTHONPATH=/home/aaron/dev_ws/build/bantala_follow/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/aaron/dev_ws/install/bantala_follow/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/bantala_follow build --build-base /home/aaron/dev_ws/build/bantala_follow/build install --record /home/aaron/dev_ws/build/bantala_follow/install.log --single-version-externally-managed install_data
