@@ -1,313 +1,198 @@
-"""
-follow_person.py  –  ROS 2 / Nav2 person-following node
-=========================================================
-Improvements over original:
-  ✅ Smoother following (adaptive alpha + velocity projection)
-  ✅ Obstacle avoidance via Nav2 costmap (goToPose path-plans around objects)
-  ✅ Rear-wall / rear-obstacle protection via LaserScan
-  ✅ Goal is always in FRONT of robot (no backward drift)
-  ✅ Dead-band: ignores tiny lateral errors to stop jitter
-  ✅ Person-lost timeout → graceful stop
-"""
-
+import rclpy
+from rclpy.node import Node
+from geometry_msgs.msg import PoseStamped
+from std_msgs.msg import String
+from nav2_simple_commander.robot_navigator import BasicNavigator
+import tf2_ros
 import math
 import time
 
-import rclpy
-from rclpy.node import Node
-from rclpy.qos import QoSProfile, ReliabilityPolicy, DurabilityPolicy
-from geometry_msgs.msg import Point, PoseStamped
-from sensor_msgs.msg import LaserScan
-from nav2_simple_commander.robot_navigator import BasicNavigator
-import tf2_ros
-
-
-# ──────────────────────────────────────────────────────────────────────────────
-# TUNABLE PARAMETERS  (edit here, no need to touch logic below)
-# ──────────────────────────────────────────────────────────────────────────────
-class Params:
-    # --- Following distances (metres) ---
-    desired_dist   = 2.0   # target gap to keep from person
-    min_dist       = 0.8   # never send goal closer than this
-    max_dist       = 4.0   # cap forward projection
-
-    # --- Lateral correction ---
-    lateral_gain   = 0.5   # (cx - 0.5) * gain → sideways offset
-    lateral_deadband = 0.05  # ignore lateral error below this (0–1 normalised)
-
-    # --- Goal update rate ---
-    goal_period    = 0.8   # seconds between Nav2 goal updates
-
-    # --- Smoothing (EMA) ---
-    smooth_alpha   = 0.4   # higher = more responsive, lower = smoother
-
-    # --- Velocity projection ---
-    # Predicts where the person will be in `predict_dt` seconds
-    predict_dt     = 0.25  # seconds; set 0.0 to disable
-
-    # --- Yaw calibration ---
-    yaw_offset     = 0.0   # radians; tune ±0.02 if robot walks at an angle
-
-    # --- Person lost timeout ---
-    timeout_sec    = 4.0
-
-    # --- Rear obstacle protection ---
-    rear_min_dist  = 0.5   # metres; if anything is closer behind us, block backward motion
-    rear_arc_deg   = 60    # total rear arc to monitor (±30° from rear)
-
-    # --- Distance estimation from bounding-box width ---
-    # est_dist = bbox_scale / bbox_width   (tune bbox_scale for your camera/person size)
-    bbox_scale     = 0.8
-
-
-# ──────────────────────────────────────────────────────────────────────────────
 
 class FollowPersonNav2(Node):
+
     def __init__(self):
         super().__init__('follow_person_nav2')
-        self.p = Params()
 
-        # --- Nav2 ---
+        # ===== PARAMETERS =====
+        self.declare_parameter('camera_fov_deg', 60.0)
+        self.declare_parameter('image_width', 320)
+        self.declare_parameter('desired_distance', 1.0)
+        self.declare_parameter('distance_k', 135.0)
+        self.declare_parameter('goal_update_period', 0.6)
+        self.declare_parameter('lost_timeout', 0.8)
+
+        # Tuning
+        self.declare_parameter('k_ang', 0.5)
+        self.declare_parameter('max_ang_step', 0.6)
+        self.declare_parameter('center_deadband', 0.075)
+        self.declare_parameter('forward_gain', 0.7)
+
+        self.fov_rad = math.radians(self.get_parameter('camera_fov_deg').value)
+        self.img_width = self.get_parameter('image_width').value
+        self.desired_distance = self.get_parameter('desired_distance').value
+        self.k = self.get_parameter('distance_k').value
+        self.goal_period = self.get_parameter('goal_update_period').value
+        self.lost_timeout = self.get_parameter('lost_timeout').value
+
+        self.k_ang = self.get_parameter('k_ang').value
+        self.max_ang_step = self.get_parameter('max_ang_step').value
+        self.deadband = self.get_parameter('center_deadband').value
+        self.forward_gain = self.get_parameter('forward_gain').value
+
+        # ===== NAV2 =====
         self.navigator = BasicNavigator()
+        self.navigator.waitUntilNav2Active()
 
-        # --- TF ---
-        self.tf_buffer   = tf2_ros.Buffer()
+        # ===== TF =====
+        self.tf_buffer = tf2_ros.Buffer()
         self.tf_listener = tf2_ros.TransformListener(self.tf_buffer, self)
 
-        # --- QoS for sensor topics (LiDAR uses BEST_EFFORT) ---
-        sensor_qos = QoSProfile(
-            depth=10,
-            reliability=ReliabilityPolicy.BEST_EFFORT,
-            durability=DurabilityPolicy.VOLATILE
-        )
+        # ===== STATE =====
+        self.follow_enabled = False
+        self.selected_id = None
+        self.current_target = None
+        self.last_seen = 0.0
 
-        # --- Subscribers ---
-        self.sub_target = self.create_subscription(
-            Point, '/person_target', self.target_cb, 10)
+        # ===== SUBSCRIBERS =====
+        self.create_subscription(String, '/detected_persons', self.persons_callback, 10)
+        self.create_subscription(String, '/follow_command', self.command_callback, 10)
 
-        self.sub_scan = self.create_subscription(
-            LaserScan, '/scan', self.scan_cb, sensor_qos)  # ← BEST_EFFORT fixes QoS warning
+        self.timer = self.create_timer(self.goal_period, self.update_goal)
 
-        # --- Publisher (debug viz) ---
-        self.pose_pub = self.create_publisher(PoseStamped, '/person_pose', 10)
+        self.get_logger().info("FollowPersonNav2 (Final Architecture) Ready")
 
-        # --- State ---
-        self.target      : Point | None = None
-        self.last_seen   : float        = 0.0
-        self.following   : bool         = False
+    # ------------------------------------------------
+    def command_callback(self, msg: String):
+        cmd = msg.data.strip()
 
-        # Smoothed goal
-        self.prev_goal_x : float | None = None
-        self.prev_goal_y : float | None = None
+        if cmd.startswith("start:"):
+            try:
+                person_id = int(cmd.split(":")[1])
+                self.selected_id = person_id
+                self.follow_enabled = True
+                self.navigator.cancelTask()
+                self.get_logger().info(f"Following person ID {person_id}")
+            except:
+                self.get_logger().warn("Invalid start command")
 
-        # Velocity estimation for prediction
-        self.prev_raw_x  : float | None = None
-        self.prev_raw_y  : float | None = None
-        self.prev_raw_t  : float | None = None
-        self.vel_x       : float        = 0.0
-        self.vel_y       : float        = 0.0
-
-        # Rear obstacle flag
-        self.rear_blocked: bool         = False
-
-        # --- Timer ---
-        self.timer = self.create_timer(self.p.goal_period, self.update_goal)
-        self.get_logger().info('FollowPersonNav2 READY')
-
-    # ──────────────────────────────────────────────────────────────
-    # CALLBACKS
-    # ──────────────────────────────────────────────────────────────
-
-    def target_cb(self, msg: Point):
-        """Receives person detection from YOLO publisher."""
-        self.target    = msg
-        self.last_seen = time.time()
-
-        if not self.following:
-            self.following = True
+        elif cmd == "stop":
+            self.follow_enabled = False
+            self.selected_id = None
+            self.current_target = None
             self.navigator.cancelTask()
-            self.get_logger().info('PERSON DETECTED → FOLLOW MODE')
+            self.get_logger().info("Follow stopped")
 
-    def scan_cb(self, msg: LaserScan):
-        """
-        Monitor the rear arc of the LiDAR.
-        Rear = angles near ±π (180°).
-        Sets self.rear_blocked = True when something is too close behind.
-        """
-        half_arc = math.radians(self.p.rear_arc_deg / 2.0)
-        rear_angle = math.pi   # 180° = directly behind
+    # ------------------------------------------------
+    def persons_callback(self, msg: String):
 
-        min_rear = float('inf')
-
-        for i, r in enumerate(msg.ranges):
-            # ── Filter invalid readings ────────────────────────────
-            # Many LiDARs return 0.0 for out-of-range / no-return beams.
-            # math.isfinite(0.0) is True, so we must also reject:
-            #   • r == 0.0  (most common bad value)
-            #   • r <= range_min  (below sensor's stated minimum)
-            #   • r >= range_max  (beyond sensor range)
-            if not math.isfinite(r):
-                continue
-            if r <= msg.range_min:   # rejects 0.0 and sub-minimum noise
-                continue
-            if r >= msg.range_max:
-                continue
-
-            angle = msg.angle_min + i * msg.angle_increment
-            # Normalise angular difference to [-π, π]
-            diff = abs(math.atan2(math.sin(angle - rear_angle),
-                                  math.cos(angle - rear_angle)))
-            if diff <= half_arc:
-                min_rear = min(min_rear, r)
-
-        self.rear_blocked = (min_rear < self.p.rear_min_dist)
-        if self.rear_blocked:
-            self.get_logger().warn(
-                f'REAR OBSTACLE at {min_rear:.2f} m — blocking backward motion',
-                throttle_duration_sec=1.0)
-
-    # ──────────────────────────────────────────────────────────────
-    # MAIN GOAL UPDATE
-    # ──────────────────────────────────────────────────────────────
-
-    def update_goal(self):
-        if not self.following or self.target is None:
+        if not self.follow_enabled or self.selected_id is None:
             return
 
-        # ── Person lost? ──────────────────────────────────────────
-        if time.time() - self.last_seen > self.p.timeout_sec:
-            self.get_logger().info('PERSON LOST → STOP')
-            self.following    = False
-            self.prev_goal_x  = None
-            self.prev_goal_y  = None
+        if msg.data == "":
+            return
+
+        persons = msg.data.split(";")
+
+        found = False
+
+        for person in persons:
+            parts = person.split(",")
+            if len(parts) != 4:
+                continue
+
+            pid = int(parts[0])
+
+            if pid == self.selected_id:
+                cx = float(parts[1])
+                width = float(parts[2])
+
+                self.current_target = (cx, width)
+                self.last_seen = time.time()
+                found = True
+                break
+
+        if not found:
+            # Selected ID not in frame
+            self.current_target = None
+
+    # ------------------------------------------------
+    def update_goal(self):
+
+        if not self.follow_enabled or self.current_target is None:
+            return
+
+        if time.time() - self.last_seen > self.lost_timeout:
+            self.get_logger().info("Selected person lost")
             self.navigator.cancelTask()
+            self.current_target = None
             return
 
         try:
-            # Use rclpy.time.Time() with timeout — waits up to 0.5s for a valid transform.
-            # This avoids the "extrapolation into the past" error on startup.
-            tf = self.tf_buffer.lookup_transform(
+            transform = self.tf_buffer.lookup_transform(
                 'map',
                 'base_link',
-                rclpy.time.Time(),
-                timeout=rclpy.duration.Duration(seconds=0.5)
+                self.get_clock().now()
             )
-        except tf2_ros.TransformException as e:
-            self.get_logger().warn(f'TF error: {e}', throttle_duration_sec=2.0)
-            return
 
-        # ── Robot pose ────────────────────────────────────────────
-        rx   = tf.transform.translation.x
-        ry   = tf.transform.translation.y
-        yaw  = self._get_yaw(tf.transform.rotation) + self.p.yaw_offset
+            robot_x = transform.transform.translation.x
+            robot_y = transform.transform.translation.y
+            robot_yaw = self.get_yaw(transform.transform.rotation)
 
-        # ── Distance estimation from bounding-box width ───────────
-        width    = max(self.target.y, 0.05)
-        est_dist = self.p.bbox_scale / width
-        fwd_dist = est_dist - self.p.desired_dist
-        fwd_dist = max(self.p.min_dist, min(fwd_dist, self.p.max_dist))
+            cx, width_norm = self.current_target
 
-        # ── Lateral offset (dead-band) ────────────────────────────
-        cx = self.target.x   # normalised [0,1], 0.5 = centre
-        lateral_err = cx - 0.5
-        if abs(lateral_err) < self.p.lateral_deadband:
-            lateral_err = 0.0
-        lateral = lateral_err * self.p.lateral_gain
+            # Angle from image
+            angle = -(cx - 0.5) * self.fov_rad
 
-        # ── Raw goal in map frame ─────────────────────────────────
-        raw_x = rx + fwd_dist * math.cos(yaw) - lateral * math.sin(yaw)
-        raw_y = ry + fwd_dist * math.sin(yaw) + lateral * math.cos(yaw)
+            if abs(cx - 0.5) < self.deadband:
+                angle = 0.0
 
-        # ── REAR WALL PROTECTION ──────────────────────────────────
-        # If the computed goal is *behind* the robot and rear is blocked → clamp
-        # "Behind" = dot product of (goal - robot) with robot forward < 0
-        forward_x = math.cos(yaw)
-        forward_y = math.sin(yaw)
-        dot = (raw_x - rx) * forward_x + (raw_y - ry) * forward_y
+            angular_step = self.k_ang * angle
+            angular_step = max(min(angular_step, self.max_ang_step),
+                               -self.max_ang_step)
 
-        if dot < 0 and self.rear_blocked:
-            self.get_logger().warn(
-                'Goal would move robot backward into obstacle — goal clamped',
-                throttle_duration_sec=1.0)
-            # Keep robot stationary: set goal = current position
-            raw_x = rx
-            raw_y = ry
+            # Distance estimation
+            pixel_width = max(width_norm * self.img_width, 1.0)
+            distance = self.k / pixel_width
+            forward_error = distance - self.desired_distance
+            forward = max(self.forward_gain * forward_error, 0.0)
 
-        # ── Velocity prediction ───────────────────────────────────
-        now = time.time()
-        if self.prev_raw_t is not None:
-            dt = now - self.prev_raw_t
-            if dt > 0.01:
-                # Low-pass filter velocity
-                alpha_v = 0.3
-                self.vel_x = alpha_v * ((raw_x - self.prev_raw_x) / dt) \
-                             + (1 - alpha_v) * self.vel_x
-                self.vel_y = alpha_v * ((raw_y - self.prev_raw_y) / dt) \
-                             + (1 - alpha_v) * self.vel_y
+            if abs(angle) > 0.1:
+                forward *= 0.4
 
-        self.prev_raw_x = raw_x
-        self.prev_raw_y = raw_y
-        self.prev_raw_t = now
+            goal_yaw = robot_yaw + angular_step
 
-        predicted_x = raw_x + self.vel_x * self.p.predict_dt
-        predicted_y = raw_y + self.vel_y * self.p.predict_dt
+            goal_x = robot_x + forward * math.cos(goal_yaw)
+            goal_y = robot_y + forward * math.sin(goal_yaw)
 
-        # ── EMA Smoothing ─────────────────────────────────────────
-        if self.prev_goal_x is None:
-            goal_x, goal_y = predicted_x, predicted_y
-        else:
-            a = self.p.smooth_alpha
-            goal_x = a * predicted_x + (1 - a) * self.prev_goal_x
-            goal_y = a * predicted_y + (1 - a) * self.prev_goal_y
+            goal = PoseStamped()
+            goal.header.frame_id = 'map'
+            goal.header.stamp = self.get_clock().now().to_msg()
+            goal.pose.position.x = goal_x
+            goal.pose.position.y = goal_y
+            goal.pose.orientation.z = math.sin(goal_yaw / 2.0)
+            goal.pose.orientation.w = math.cos(goal_yaw / 2.0)
 
-        # ── Build and send PoseStamped goal ───────────────────────
-        goal = PoseStamped()
-        goal.header.frame_id = 'map'
-        goal.header.stamp    = self.get_clock().now().to_msg()
-        goal.pose.position.x = goal_x
-        goal.pose.position.y = goal_y
-
-        # Face the direction of travel
-        goal_yaw = math.atan2(goal_y - ry, goal_x - rx)
-        goal.pose.orientation.z = math.sin(goal_yaw / 2.0)
-        goal.pose.orientation.w = math.cos(goal_yaw / 2.0)
-
-        self.pose_pub.publish(goal)
-
-        # ── Only send to Nav2 if goal moved enough ─────────────────
-        # BUG FIX: check BEFORE updating prev_goal, otherwise distance is always ~0
-        goal_moved = (
-            self.prev_goal_x is None
-            or math.hypot(goal_x - self.prev_goal_x,
-                          goal_y - self.prev_goal_y) > 0.15  # 15 cm threshold
-        )
-
-        # Save smoothed goal AFTER the movement check
-        self.prev_goal_x = goal_x
-        self.prev_goal_y = goal_y
-
-        if goal_moved:
-            self.get_logger().info(
-                f'→ Goal: ({goal_x:.2f}, {goal_y:.2f})  fwd={fwd_dist:.2f}m',
-                throttle_duration_sec=0.5)
             self.navigator.goToPose(goal)
 
-    # ──────────────────────────────────────────────────────────────
-    def _get_yaw(self, q) -> float:
+        except Exception as e:
+            self.get_logger().warn(f"TF error: {e}")
+
+    # ------------------------------------------------
+    def get_yaw(self, q):
         siny = 2.0 * (q.w * q.z + q.x * q.y)
         cosy = 1.0 - 2.0 * (q.y * q.y + q.z * q.z)
         return math.atan2(siny, cosy)
 
+    # ------------------------------------------------
+    def destroy_node(self):
+        self.navigator.cancelTask()
+        super().destroy_node()
 
-# ──────────────────────────────────────────────────────────────────────────────
 
 def main():
     rclpy.init()
     node = FollowPersonNav2()
-    try:
-        rclpy.spin(node)
-    except KeyboardInterrupt:
-        pass
+    rclpy.spin(node)
     node.destroy_node()
     rclpy.shutdown()
 

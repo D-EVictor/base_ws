@@ -11,3 +11,18 @@ ros2 run nav2_util lifecycle_bringup map_server
 ros2 run nav2_util lifecycle_bringup amcl
 
 ros2 run nav2_amcl amcl --ros-args -p use_sim_time:=true
+
+sudo timedatectl set-ntp true
+sudo systemctl restart systemd-timesyncd
+
+ros2 launch articubot_one start_bantala.launch.py
+
+ros2 launch slam_toolbox online_async_launch.py params_file:=./src/articubot_one/config/mapper_params_online_async.yaml
+
+ros2 launch articubot_one localization_launch.py map:=./maps/dorm1.yaml use_sim_time:=false
+
+ros2 launch articubot_one system_bringup.launch.py map:=/full/path/to/dorm1.yaml use_sim_time:=false
+
+python3 rtsp_server.py
+
+ros2 launch articubot_one joystick.launch.py

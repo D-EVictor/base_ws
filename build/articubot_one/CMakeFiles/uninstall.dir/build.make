@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/aaron/dev_ws/src/articubot_one
+CMAKE_SOURCE_DIR = /home/edward/dev_ws/src/articubot_one
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/aaron/dev_ws/build/articubot_one
+CMAKE_BINARY_DIR = /home/edward/dev_ws/build/articubot_one
 
 # Utility rule file for uninstall.
 
@@ -78,6 +78,6 @@ CMakeFiles/uninstall.dir/clean:
 .PHONY : CMakeFiles/uninstall.dir/clean
 
 CMakeFiles/uninstall.dir/depend:
-	cd /home/aaron/dev_ws/build/articubot_one && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/aaron/dev_ws/src/articubot_one /home/aaron/dev_ws/src/articubot_one /home/aaron/dev_ws/build/articubot_one /home/aaron/dev_ws/build/articubot_one /home/aaron/dev_ws/build/articubot_one/CMakeFiles/uninstall.dir/DependInfo.cmake --color=$(COLOR)
+	cd /home/edward/dev_ws/build/articubot_one && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/edward/dev_ws/src/articubot_one /home/edward/dev_ws/src/articubot_one /home/edward/dev_ws/build/articubot_one /home/edward/dev_ws/build/articubot_one /home/edward/dev_ws/build/articubot_one/CMakeFiles/uninstall.dir/DependInfo.cmake --color=$(COLOR)
 .PHONY : CMakeFiles/uninstall.dir/depend
 

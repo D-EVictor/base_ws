@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+import cv2
+from flask import Flask, Response
+from flask_cors import CORS
+import time
+
+app = Flask(__name__)
+CORS(app)
+
+# Global camera object
+camera = None
+
+def init_camera():
+    global camera
+    if camera is None or not camera.isOpened():
+        # Force V4L2 backend to avoid GStreamer issues
+        camera = cv2.VideoCapture(0, cv2.CAP_V4L2)
+        camera.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
+        camera.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
+        camera.set(cv2.CAP_PROP_FPS, 30)
+        camera.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc('M', 'J', 'P', 'G'))
+        time.sleep(1)
+    return camera
+
+def generate_frames():
+    cam = init_camera()
+    if not cam.isOpened():
+        print("ERROR: Camera failed to open!")
+        return
+    
+    while True:
+        success, frame = cam.read()
+        if not success:
+            print("WARNING: Failed to read frame, retrying...")
+            time.sleep(0.1)
+            continue
+        
+        ret, buffer = cv2.imencode('.jpg', frame, [cv2.IMWRITE_JPEG_QUALITY, 80])
+        if not ret:
+            continue
+            
+        frame_bytes = buffer.tobytes()
+        yield (b'--frame\r\n'
+               b'Content-Type: image/jpeg\r\n\r\n' + frame_bytes + b'\r\n')
+
+@app.route('/stream.mjpeg')
+def video_feed():
+    return Response(generate_frames(),
+                   mimetype='multipart/x-mixed-replace; boundary=frame')
+
+@app.route('/test')
+def test():
+    cam = init_camera()
+    status = "Camera is " + ("working" if cam.isOpened() else "NOT working")
+    return f"Camera stream server is running! {status}"
+
+@app.route('/')
+def index():
+    return """
+    <html>
+        <head><title>RPi Camera Stream</title></head>
+        <body style="background: #222; color: white; font-family: Arial; padding: 20px;">
+            <h1>RPi Camera Stream</h1>
+            <img src="/stream.mjpeg" width="640" height="480" style="border: 2px solid lime;">
+            <p><a href="/test" style="color: lime;">Test endpoint</a></p>
+        </body>
+    </html>
+    """
+
+if __name__ == '__main__':
+    print("=" * 50)
+    print("Starting camera stream server...")
+    print("Initializing camera...")
+    init_camera()
+    print("Camera ready!")
+    print("Stream URL: http://0.0.0.0:8081/stream.mjpeg")
+    print("=" * 50)
+    app.run(host='0.0.0.0', port=8081, threaded=True, debug=False)
+
+
+bantala@bantala-desktop:~/dev_ws$ ros2 launch articubot_one camera.launch.py
+[INFO] [launch]: All log files can be found below /home/bantala/.ros/log/2026-02-02-18-30-30-155995-bantala-desktop-8474
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [usb_cam_node_exe-1]: process started with pid [8475]
+[usb_cam_node_exe-1] [INFO] [1770028230.842120233] [camera.usb_cam]: camera_name value: default_cam
+[usb_cam_node_exe-1] [WARN] [1770028230.842393926] [camera.usb_cam]: framerate: 30.000000
+[usb_cam_node_exe-1] [INFO] [1770028230.853047647] [camera.usb_cam]: using default calibration URL
+[usb_cam_node_exe-1] [INFO] [1770028230.853178689] [camera.usb_cam]: camera calibration URL: file:///home/bantala/.ros/camera_info/default_cam.yaml
+[usb_cam_node_exe-1] [ERROR] [1770028230.853370843] [camera_calibration_parsers]: Unable to open camera calibration file [/home/bantala/.ros/camera_info/default_cam.yaml]
+[usb_cam_node_exe-1] [WARN] [1770028230.853413085] [camera.usb_cam]: Camera calibration file /home/bantala/.ros/camera_info/default_cam.yaml not found
+[usb_cam_node_exe-1] [INFO] [1770028231.085989252] [camera.usb_cam]: Starting 'default_cam' (/dev/video0) at 640x480 via mmap (mjpeg2rgb) at 30 FPS
+[usb_cam_node_exe-1] [swscaler @ 0xaaab0b956740] No accelerated colorspace conversion found from yuv422p to rgb24.
+[usb_cam_node_exe-1] This device supports the following formats:
+[usb_cam_node_exe-1] 	Motion-JPEG 1920 x 1080 (30 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 1920 x 1080 (20 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 1920 x 1080 (15 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 1920 x 1080 (10 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 1920 x 1080 (5 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 1280 x 960 (30 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 1280 x 960 (20 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 1280 x 960 (15 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 1280 x 960 (10 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 1280 x 960 (5 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 1280 x 720 (30 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 1280 x 720 (20 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 1280 x 720 (15 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 1280 x 720 (10 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 1280 x 720 (5 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 1024 x 768 (30 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 1024 x 768 (20 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 1024 x 768 (15 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 1024 x 768 (10 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 1024 x 768 (5 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 800 x 600 (30 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 800 x 600 (20 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 800 x 600 (15 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 800 x 600 (10 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 800 x 600 (5 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 640 x 480 (30 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 640 x 480 (25 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 640 x 480 (20 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 640 x 480 (15 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 640 x 480 (10 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 640 x 480 (5 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 320 x 240 (30 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 320 x 240 (20 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 320 x 240 (15 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 320 x 240 (10 Hz)
+[usb_cam_node_exe-1] 	Motion-JPEG 320 x 240 (5 Hz)
+[usb_cam_node_exe-1] 	YUYV 4:2:2 640 x 480 (30 Hz)
+[usb_cam_node_exe-1] 	YUYV 4:2:2 640 x 480 (20 Hz)
+[usb_cam_node_exe-1] 	YUYV 4:2:2 640 x 480 (15 Hz)
+[usb_cam_node_exe-1] 	YUYV 4:2:2 640 x 480 (10 Hz)
+[usb_cam_node_exe-1] 	YUYV 4:2:2 640 x 480 (5 Hz)
+[usb_cam_node_exe-1] 	YUYV 4:2:2 1920 x 1080 (5 Hz)
+[usb_cam_node_exe-1] 	YUYV 4:2:2 1280 x 720 (10 Hz)
+[usb_cam_node_exe-1] 	YUYV 4:2:2 1280 x 720 (5 Hz)
+[usb_cam_node_exe-1] [INFO] [1770028231.100215879] [camera.usb_cam]: Setting 'brightness' to 50
+[usb_cam_node_exe-1] unknown control 'white_balance_temperature_auto'
+[usb_cam_node_exe-1] 
+[usb_cam_node_exe-1] [INFO] [1770028231.144452845] [camera.usb_cam]: Setting 'white_balance_temperature_auto' to 1
+[usb_cam_node_exe-1] [INFO] [1770028231.144605609] [camera.usb_cam]: Setting 'exposure_auto' to 3
+[usb_cam_node_exe-1] unknown control 'exposure_auto'
+[usb_cam_node_exe-1] 
+[usb_cam_node_exe-1] [INFO] [1770028231.163383710] [camera.usb_cam]: Setting 'focus_auto' to 0
+[usb_cam_node_exe-1] unknown control 'focus_auto'
+[usb_cam_node_exe-1] 
+[usb_cam_node_exe-1] [INFO] [1770028231.384588207] [camera.usb_cam]: Timer triggering every 33 ms

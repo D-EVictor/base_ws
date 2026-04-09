@@ -1,0 +1,21 @@
+[0.819s] Invoking command in '/home/edward/dev_ws/src/detect_person_yolo': PYTHONPATH=/home/edward/dev_ws/build/detect_person_yolo/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/edward/dev_ws/install/detect_person_yolo/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/detect_person_yolo build --build-base /home/edward/dev_ws/build/detect_person_yolo/build install --record /home/edward/dev_ws/build/detect_person_yolo/install.log --single-version-externally-managed install_data
+[1.001s] running egg_info
+[1.002s] writing ../../build/detect_person_yolo/detect_person_yolo.egg-info/PKG-INFO
+[1.003s] writing dependency_links to ../../build/detect_person_yolo/detect_person_yolo.egg-info/dependency_links.txt
+[1.003s] writing entry points to ../../build/detect_person_yolo/detect_person_yolo.egg-info/entry_points.txt
+[1.003s] writing requirements to ../../build/detect_person_yolo/detect_person_yolo.egg-info/requires.txt
+[1.003s] writing top-level names to ../../build/detect_person_yolo/detect_person_yolo.egg-info/top_level.txt
+[1.005s] reading manifest file '../../build/detect_person_yolo/detect_person_yolo.egg-info/SOURCES.txt'
+[1.006s] writing manifest file '../../build/detect_person_yolo/detect_person_yolo.egg-info/SOURCES.txt'
+[1.006s] running build
+[1.007s] running build_py
+[1.007s] running install
+[1.007s] running install_lib
+[1.009s] running install_data
+[1.009s] running install_egg_info
+[1.011s] removing '/home/edward/dev_ws/install/detect_person_yolo/lib/python3.10/site-packages/detect_person_yolo-0.0.1-py3.10.egg-info' (and everything under it)
+[1.011s] Copying ../../build/detect_person_yolo/detect_person_yolo.egg-info to /home/edward/dev_ws/install/detect_person_yolo/lib/python3.10/site-packages/detect_person_yolo-0.0.1-py3.10.egg-info
+[1.012s] running install_scripts
+[1.034s] Installing detect_person script to /home/edward/dev_ws/install/detect_person_yolo/lib/detect_person_yolo
+[1.035s] writing list of installed files to '/home/edward/dev_ws/build/detect_person_yolo/install.log'
+[1.076s] Invoked command in '/home/edward/dev_ws/src/detect_person_yolo' returned '0': PYTHONPATH=/home/edward/dev_ws/build/detect_person_yolo/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/edward/dev_ws/install/detect_person_yolo/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/detect_person_yolo build --build-base /home/edward/dev_ws/build/detect_person_yolo/build install --record /home/edward/dev_ws/build/detect_person_yolo/install.log --single-version-externally-managed install_data
