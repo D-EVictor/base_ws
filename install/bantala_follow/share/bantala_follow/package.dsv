@@ -1,6 +1,0 @@
-source;share/bantala_follow/hook/pythonpath.ps1
-source;share/bantala_follow/hook/pythonpath.dsv
-source;share/bantala_follow/hook/pythonpath.sh
-source;share/bantala_follow/hook/ament_prefix_path.ps1
-source;share/bantala_follow/hook/ament_prefix_path.dsv
-source;share/bantala_follow/hook/ament_prefix_path.sh

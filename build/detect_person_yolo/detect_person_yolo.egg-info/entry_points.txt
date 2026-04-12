@@ -1,3 +1,0 @@
-[console_scripts]
-detect_person = detect_person_yolo.detect_person_yolo:main
-
